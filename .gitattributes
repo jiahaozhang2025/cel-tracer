@@ -1,0 +1,2 @@
+* text=auto
+examples/out/*.svg linguist-generated=true -diff

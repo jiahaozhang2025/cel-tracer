@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "celtrace"
+version = "0.1.0"
+description = "Trace illustrations into compact SVG: ink lines over flat colors, fitted to a size budget"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["svg", "vectorize", "tracing", "line art", "potrace", "vtracer", "illustration"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+]
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8",
+    "pillow>=10.1",
+    "potracer>=0.0.4",
+    "vtracer>=1.0",
+]
+
+[project.optional-dependencies]
+bench = ["resvg-py>=0.5"]
+test = ["pytest>=8", "resvg-py>=0.5"]
+
+[project.scripts]
+celtrace = "celtrace.cli:main"
+
+[project.urls]
+Repository = "https://github.com/jiahaozhang2025/celtrace"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/celtrace"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
