@@ -32,24 +32,33 @@ def join_commands(parts) -> str:
     return txt
 
 
-def potrace_text(curves) -> str:
-    """Curves from potracer -> one compact relative path."""
+def potrace_text(curves, tx: float = 0.0, ty: float = 0.0) -> str:
+    """Curves from potracer, offset by (tx, ty) -> one compact relative path."""
+    return potrace_pieces([(curves, tx, ty)])
+
+
+def potrace_pieces(pieces) -> str:
+    """Several (curves, tx, ty) from potracer, each offset by its own (tx, ty) -> one compact relative path."""
     out, cur = [], (0, 0)
-    for curve in curves:
-        sp = curve.start_point
-        out.append('m' + nums([(sp.x, sp.y)], cur))
-        cur = start = (round(sp.x), round(sp.y))
-        for seg in curve.segments:
-            if seg.is_corner:
-                for p in (seg.c, seg.end_point):
-                    out.append('l' + nums([(p.x, p.y)], cur))
-                    cur = (round(p.x), round(p.y))
-            else:
-                out.append('c' + nums([(seg.c1.x, seg.c1.y), (seg.c2.x, seg.c2.y),
-                                       (seg.end_point.x, seg.end_point.y)], cur))
-                cur = (round(seg.end_point.x), round(seg.end_point.y))
-        out.append('z')
-        cur = start
+    for curves, tx, ty in pieces:
+        def xy(p):
+            return (p.x + tx, p.y + ty)
+
+        for curve in curves:
+            sp = xy(curve.start_point)
+            out.append('m' + nums([sp], cur))
+            cur = start = (round(sp[0]), round(sp[1]))
+            for seg in curve.segments:
+                if seg.is_corner:
+                    for q in (xy(seg.c), xy(seg.end_point)):
+                        out.append('l' + nums([q], cur))
+                        cur = (round(q[0]), round(q[1]))
+                else:
+                    end = xy(seg.end_point)
+                    out.append('c' + nums([xy(seg.c1), xy(seg.c2), end], cur))
+                    cur = (round(end[0]), round(end[1]))
+            out.append('z')
+            cur = start
     return join_commands(out)
 
 
@@ -83,6 +92,47 @@ def vtracer_text(d: str, tx: float = 0.0, ty: float = 0.0) -> str:
         out.append(cmd.lower() + nums(pts, cur))
         cur = (round(pts[-1][0]), round(pts[-1][1]))
     return join_commands(out)
+
+
+def vtracer_polygons(d: str, tx: float = 0.0, ty: float = 0.0, steps: int = 4) -> list:
+    """A vtracer path, offset by (tx, ty) -> one float polygon (n x 2) per subpath, curves flattened."""
+    toks = re.findall(r'[MLCZmlcz]|' + NUM, d)
+    polys, cur, i, cmd, isrel = [], None, 0, None, False
+    pos = start = (0.0, 0.0)
+    ts = np.linspace(0, 1, steps + 1)[1:, None]
+    while i < len(toks):
+        t = toks[i]
+        if t in 'MLCZmlcz':
+            cmd, isrel = t.upper(), t.islower()
+            i += 1
+            if cmd == 'Z':
+                if cur:
+                    polys.append(cur)
+                cur, pos = None, start
+            continue
+        n = {'M': 2, 'L': 2, 'C': 6}[cmd]
+        vals = [float(v) for v in toks[i:i + n]]
+        i += n
+        pts = [((pos[0] + vals[k], pos[1] + vals[k + 1]) if isrel else (vals[k] + tx, vals[k + 1] + ty))
+               for k in range(0, n, 2)]
+        if cmd == 'M':
+            if cur:
+                polys.append(cur)
+            cur, pos = [pts[0]], pts[0]
+            start, cmd = pos, 'L'  # more pairs after a moveto are linetos
+            continue
+        if cur is None:
+            cur = [pos]
+        if cmd == 'L':
+            cur.append(pts[0])
+        else:
+            p0, (p1, p2, p3) = np.array(pos), np.array(pts)
+            cur.extend(map(tuple, (1 - ts) ** 3 * p0 + 3 * (1 - ts) ** 2 * ts * p1
+                           + 3 * (1 - ts) * ts ** 2 * p2 + ts ** 3 * p3))
+        pos = pts[-1]
+    if cur:
+        polys.append(cur)
+    return [np.array(p, np.float64) for p in polys if len(p) >= 3]
 
 
 def hexc(rgb) -> str:

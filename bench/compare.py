@@ -3,13 +3,16 @@
 Writes examples/out/<name>.<budget>.{celtrace,vtracer}.svg, docs/<name>.jpg and <name>-zoom.jpg (at the first
 budget) and bench/results.md.
 
-usage: python bench/compare.py [--budgets 131072 32768] [--only NAME ...]
+usage: python bench/compare.py [--budgets 131072 32768] [--only NAME ...] [--jobs N]
+
+--jobs runs that many traces at once; the times it prints are then slower than a lone run's.
 """
 from __future__ import annotations
 
 import argparse
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -30,6 +33,14 @@ ZOOM = {
     'utamaro': (0.22, 0.12, 0.62, 0.40),
     'great-wave': (0.18, 0.12, 0.52, 0.47),
     'mucha': (0.36, 0.30, 0.66, 0.52),
+    'mucha-job': (0.311, 0.25, 0.790, 0.45),
+    'van-gogh-self-portrait': (0.253, 0.32, 0.804, 0.698),
+    'vermeer-pearl-earring': (0.25, 0.18, 0.78, 0.62),
+    'hokusai-red-fuji': (0.55, 0.14, 0.85, 0.54),
+    'schiele-self-portrait': (0.45, 0.05, 0.83, 0.48),
+    'aristide-bruant': (0.12, 0.12, 0.62, 0.42),
+    'sharaku': (0.40, 0.10, 0.95, 0.48),
+    'snow-village': (0.30, 0.25, 0.78, 0.55),
 }
 
 
@@ -54,10 +65,23 @@ def side_by_side(panels) -> Image.Image:
     return out
 
 
+def run(job):
+    """Trace one picture at one budget both ways, and score both."""
+    pic, budget = job
+    started = time.time()
+    t = trace(pic, budget)
+    t_ours = time.time() - started
+    started = time.time()
+    base = vtracer_fit(pic, budget)
+    t_base = time.time() - started
+    return t.svg, base, score(pic, t.svg), score(pic, base), t_base, t_ours, t.smooth, t.detail
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--budgets', type=int, nargs='+', default=[131072, 32768])
     ap.add_argument('--only', nargs='*')
+    ap.add_argument('--jobs', type=int, default=1)
     a = ap.parse_args()
 
     out_dir, docs = ROOT / 'examples' / 'out', ROOT / 'docs'
@@ -68,23 +92,24 @@ def main() -> int:
         pictures = [p for p in pictures if p.stem in a.only]
 
     rows = []
+    jobs = [(pic, budget) for pic in pictures for budget in a.budgets]
+    if a.jobs > 1:
+        with ProcessPoolExecutor(a.jobs) as ex:
+            done = dict(zip(jobs, ex.map(run, jobs)))
+    else:
+        done = None
     for pic in pictures:
         ref = reference(pic)
         H, W = ref.shape[:2]
         for i, budget in enumerate(a.budgets):
-            started = time.time()
-            ours = trace(pic, budget).svg
-            t_ours = time.time() - started
-            started = time.time()
-            base = vtracer_fit(pic, budget)
-            t_base = time.time() - started
+            got = done[pic, budget] if done else run((pic, budget))
+            ours, base, so, sb, t_base, t_ours, smooth, detail = got
             (out_dir / f'{pic.stem}.{budget}.celtrace.svg').write_text(ours, encoding='utf-8')
             (out_dir / f'{pic.stem}.{budget}.vtracer.svg').write_text(base, encoding='utf-8')
-            so, sb = score(pic, ours), score(pic, base)
             rows.append((pic.stem, budget, len(base), sb, len(ours), so, t_base, t_ours))
             print(f'{pic.stem} @ {budget:,}: vtracer {len(base):,} chars dE {sb["dE"]:.2f} SSIM {sb["ssim"]:.4f} '
                   f'({t_base:.0f}s) | celtrace {len(ours):,} chars dE {so["dE"]:.2f} SSIM {so["ssim"]:.4f} '
-                  f'({t_ours:.0f}s)', flush=True)
+                  f'({t_ours:.0f}s, smoothing {smooth}, detail {detail:.3f})', flush=True)
             if i == 0:
                 k = f'{budget // 1024}K'
                 side_by_side([panel(ref, 'original'), panel(render(base, W, H), f'vtracer, {k} chars'),
@@ -102,12 +127,20 @@ def main() -> int:
 
     lines = ['| Picture | Budget | vtracer dE | vtracer SSIM | celtrace dE | celtrace SSIM |',
              '|---|---:|---:|---:|---:|---:|']
+    results = ROOT / 'bench' / 'results.md'
+    table = {}
+    if a.only and results.exists():  # a partial run keeps the other pictures' rows
+        for row in results.read_text(encoding='utf-8').splitlines()[2:]:
+            cells = [c.strip() for c in row.strip('|').split('|')]
+            table[cells[0], int(cells[1].rstrip('K')) * 1024] = row
     for name, budget, _, sb, _, so, _, _ in rows:
         bd = lambda x, y, low: f'**{x:.2f}**' if (x < y if low else x > y) else f'{x:.2f}'
         bs = lambda x, y: f'**{x:.4f}**' if x > y else f'{x:.4f}'
-        lines.append(f'| {name} | {budget // 1024}K | {bd(sb["dE"], so["dE"], True)} | {bs(sb["ssim"], so["ssim"])} '
-                     f'| {bd(so["dE"], sb["dE"], True)} | {bs(so["ssim"], sb["ssim"])} |')
-    (ROOT / 'bench' / 'results.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+        table[name, budget] = (f'| {name} | {budget // 1024}K | {bd(sb["dE"], so["dE"], True)} | '
+                               f'{bs(sb["ssim"], so["ssim"])} | {bd(so["dE"], sb["dE"], True)} | '
+                               f'{bs(so["ssim"], sb["ssim"])} |')
+    lines += [table[k] for k in sorted(table, key=lambda k: (k[0], -k[1]))]
+    results.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print('\n'.join(lines))
     return 0
 

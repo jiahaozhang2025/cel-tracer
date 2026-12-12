@@ -8,7 +8,7 @@ import pytest
 
 import celtrace
 from celtrace.cli import main
-from celtrace.core import find_background, settings
+from celtrace.core import GAIN, Tracer, find_background, settings
 from celtrace.svgpath import join_commands, nums, vtracer_text
 
 WORK = 320  # small working size keeps the tests quick
@@ -77,6 +77,26 @@ def test_settings_span_the_range():
     lo, hi = settings(0.0), settings(1.0)
     assert lo['t_lo'] > hi['t_lo'] and lo['stroke_worth'] > hi['stroke_worth']
     assert lo['cs'] < hi['cs'] and lo['speckle'] > hi['speckle']
+    assert [settings(d)['precision'] for d in (-0.5, 0.0, 0.2, 0.5, 1.0)] == [6, 6, 7, 8, 8]
+
+
+def test_strict_color_matching_keeps_a_soft_fade_apart():
+    # Pink skin fading into pale lavender hair, as a face meets its hair once the outline is painted out.
+    pink, hair = np.array([226, 196, 190]), np.array([200, 200, 222])
+    x = np.clip((np.arange(400) - 160) / 80, 0, 1)[None, :, None]
+    img = np.broadcast_to(pink * (1 - x) + hair * x, (300, 400, 3)).astype(np.uint8).copy()
+    img[:20] = img[-20:] = img[:, :20] = img[:, -20:] = 255
+    t = Tracer(img, work=WORK, lines=False, smooth=0)
+    s = t.W / 400
+
+    def sides(d):
+        px = t.pixels(d, d + 0.15)
+        return px[round(150 * s), round(60 * s)], px[round(150 * s), round(340 * s)]
+
+    left, right = sides(0.5)   # strict: each side keeps its own color
+    assert np.abs(left - pink).max() < 6 and np.abs(right - hair).max() < 6
+    left, right = sides(0.0)   # loose, as low detail uses to save room: the fade chains both into one blend
+    assert np.allclose(left, right)
 
 
 def test_background_found_on_plain_page():
@@ -136,6 +156,153 @@ def test_looks_like_the_picture():
     # The page is left out, so it renders as the background it is drawn on.
     out = render(t.svg, WORK, WORK)
     assert (out[2, 2] > 245).all()
+
+
+def red_dot_cartoon():
+    img = cartoon(size=WORK)
+    cv2.circle(img, (193, 195), 3, (189, 40, 60), -1)
+    return img, (193, 195), (189, 40, 60)
+
+
+def pale_spot_cartoon():
+    """A pale green spot on the cheek: as light as the skin, so it is no ink line, and small enough that
+    a coarse color layer folds it into the skin."""
+    img = cartoon(size=WORK)
+    cv2.circle(img, (193, 195), 6, (170, 240, 160), -1)
+    return img, (193, 195), (170, 240, 160)
+
+
+@pytest.mark.parametrize('split', [False, True])
+def test_color_details_bring_back_a_lost_spot_on_top_of_the_same_trace(split):
+    pytest.importorskip('resvg_py')
+    from celtrace.score import render
+
+    img, (x, y), green = pale_spot_cartoon()
+    budget, detail = 20_000, 0.0  # a fixed detail that loses the spot; the details get budget // 20
+    plain = celtrace.trace(img, budget, work=WORK, split=split, detail=detail, color_details=False)
+    spot = celtrace.trace(img, budget, work=WORK, split=split, detail=detail)  # on by default
+    assert 0 < spot.color_details
+    if split:
+        assert spot.svg == plain.svg  # the details ride on the top (lines) SVG
+        top_plain, top_spot = plain.lines_svg, spot.lines_svg
+        # Overlay the top SVG's child paths on the color SVG at their shared viewBox.
+        before = plain.svg.removesuffix('</svg>') + plain.lines_svg.split('>', 1)[1]
+        after = spot.svg.removesuffix('</svg>') + spot.lines_svg.split('>', 1)[1]
+    else:
+        top_plain, top_spot = plain.svg, spot.svg
+        before, after = plain.svg, spot.svg
+    assert len(top_spot) - len(top_plain) <= budget // 20
+    # The trace underneath is the plain one, unchanged: the details only add paths on top.
+    assert top_spot.startswith(top_plain.removesuffix('</svg>'))
+    miss_before = np.linalg.norm(render(before, WORK, WORK)[y, x] - green)
+    miss_after = np.linalg.norm(render(after, WORK, WORK)[y, x] - green)
+    assert miss_before > 40 and miss_after < 15
+
+
+def test_color_details_ride_on_a_fitting_trace_within_budget():
+    img, _, _ = red_dot_cartoon()
+    for budget in (2_000, 3_000):
+        spot = celtrace.trace(img, budget, work=WORK)
+        assert len(spot.svg) <= budget
+        # Underneath is the plain trace of the detail level the search kept, unchanged.
+        under = celtrace.trace(img, 10**9, work=WORK, detail=spot.detail, smooth=spot.smooth, color_details=False)
+        assert spot.svg.startswith(under.svg.removesuffix('</svg>'))
+
+
+def pale_pattern_cartoon():
+    """A dark panel with a pale square drawn on it in a line 1 px wide: lighter than the panel, so no
+    ink line, and too thin for a coarse color layer."""
+    img = cartoon(size=WORK)
+    img[200:290, 20:110] = (70, 60, 90)
+    cv2.rectangle(img, (40, 220), (90, 270), (110, 160, 140), 1)
+    return img, (40, 245), (110, 160, 140)
+
+
+def test_color_details_bring_back_a_thin_pale_line():
+    pytest.importorskip('resvg_py')
+    from celtrace.score import render
+
+    img, (x, y), teal = pale_pattern_cartoon()
+    plain = celtrace.trace(img, 20_000, work=WORK, detail=0.0, color_details=False)
+    spot = celtrace.trace(img, 20_000, work=WORK, detail=0.0)
+    out_plain, out_spot = render(plain.svg, WORK, WORK), render(spot.svg, WORK, WORK)
+    # Along the left side of the square: lost in the plain trace, drawn by the details.
+    side = np.s_[y - 15:y + 15, x - 1:x + 2]
+    near = lambda out: np.linalg.norm(out[side].astype(float) - teal, axis=2).min(axis=1)
+    assert np.median(near(out_plain)) > 30 and np.median(near(out_spot)) < 15
+
+
+def dull_stripes():
+    """Bands 8 px wide in two dull colors close enough for strong smoothing to pull them together."""
+    img = np.full((WORK, WORK, 3), (110, 105, 100), np.uint8)
+    for y in range(0, WORK, 16):
+        img[y:y + 8] = (95, 105, 125)
+    return img
+
+
+def test_weaker_smoothing_kept_only_when_it_pays():
+    pytest.importorskip('resvg_py')
+    from celtrace.score import score
+
+    stripes = dull_stripes()
+    auto = celtrace.trace(stripes, 8_000, work=WORK)
+    strong = celtrace.trace(stripes, 8_000, work=WORK, smooth=14)
+    assert auto.smooth < 14 and strong.smooth == 14
+    assert score(stripes, auto.svg, work=WORK)['dE'] < score(stripes, strong.svg, work=WORK)['dE']
+    # On a clean cartoon either may win (with strict color matching the weaker one can edge ahead),
+    # but a weaker smoothing is only kept when it comes GAIN closer in color.
+    face = cartoon()
+    auto, strong = (celtrace.trace(face, 8_000, work=WORK, smooth=s) for s in (None, 14))
+    e_auto, e_strong = (score(face, t.svg, work=WORK)['dE'] for t in (auto, strong))
+    assert auto.smooth == 14 or e_auto <= (1 - GAIN) * e_strong
+
+
+def test_fixed_detail_or_smoothing_is_not_searched():
+    img = dull_stripes()
+    assert celtrace.trace(img, 8_000, work=WORK, detail=0.5).smooth == 14
+    fixed = celtrace.trace(img, 8_000, work=WORK, smooth=3)
+    assert fixed.smooth == 3 and len(fixed.svg) <= 8_000
+
+
+def test_faster_path_search_finds_potracers_paths():
+    from celtrace import _potrace_fast
+    rng = np.random.default_rng(3)
+    blobs = cv2.dilate((rng.random((120, 160)) < 0.02).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+    blobs[40:80, 50:110] ^= True  # a block with holes where blobs were, and blobs inside those holes
+    bm = np.pad(blobs, [(0, 1), (0, 1)])
+    fast = _potrace_fast.bm_to_pathlist(bm.copy())
+    slow = _potrace_fast._original_bm_to_pathlist(bm.copy())
+    assert len(fast) == len(slow) > 20
+    for a, b in zip(fast, slow):
+        assert a.sign == b.sign and [(p.x, p.y) for p in a.pt] == [(p.x, p.y) for p in b.pt]
+
+
+def test_potrace_pieces_place_each_piece_at_its_offset():
+    import potrace
+    from celtrace.svgpath import potrace_pieces, potrace_text
+    a = potrace.Bitmap(~np.pad(np.ones((3, 4), bool), 1)).trace()
+    b = potrace.Bitmap(~np.pad(np.ones((5, 2), bool), 1)).trace()
+    both = parse_relative(potrace_pieces([(a, 10, 20), (b, 107, 3)]))
+    assert both == parse_relative(potrace_text(a, 10, 20)) + parse_relative(potrace_text(b, 107, 3))
+
+
+def test_color_details_ignore_rgb_behind_transparency(tmp_path):
+    img = np.full((WORK, WORK, 4), (247, 234, 196, 0), np.uint8)
+    img[40:280, 40:280, 3] = 255
+    cv2.circle(img, (23, 84), 3, (189, 40, 60, 0), -1)
+    src, out = tmp_path / 'transparent.png', tmp_path / 'trace.svg'
+    cv2.imwrite(str(src), cv2.cvtColor(img, cv2.COLOR_RGBA2BGRA))
+    assert main([str(src), str(out), '--work', str(WORK), '--no-lines', '-q']) == 0
+    assert out.read_text() == celtrace.trace(img, work=WORK, lines=False, color_details=False).svg
+
+
+def test_cli_can_leave_color_details_out(tmp_path):
+    img, _, _ = pale_spot_cartoon()
+    src, a, b = tmp_path / 'face.png', tmp_path / 'a.svg', tmp_path / 'b.svg'
+    cv2.imwrite(str(src), cv2.cvtColor(img, cv2.COLOR_RGB2BGR))
+    assert main([str(src), str(a), '--work', str(WORK), '--detail', '0', '-q']) == 0
+    assert main([str(src), str(b), '--work', str(WORK), '--detail', '0', '--no-color-details', '-q']) == 0
+    assert a.read_text().startswith(b.read_text().removesuffix('</svg>')) and len(a.read_text()) > len(b.read_text())
 
 
 def test_cli_writes_files(tmp_path):
