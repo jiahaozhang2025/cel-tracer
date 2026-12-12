@@ -26,7 +26,7 @@ The figure follows Snow Village's face through step 9, and shows where the budge
 
 ## How the defaults were chosen
 
-The defaults were chosen by scoring eight pictures, among them the Great Wave, Utamaro, Mucha's *Byzantine Head* and Pepper, so they may suit some styles better than others. *Job* and the Van Gogh were added afterwards. They played no part in the lines and colors, but the color details were worked out on all six, with *Job*'s lips and background pattern in view. The smoothing choice (step 8) was worked out on 17 pictures: these six, four posters and a Sharaku print, and six famous paintings. The color matching (step 9) was worked out on those 17 and Snow Village. Their scores are all in [bench/results.md](../bench/results.md). In a single SVG, lines and colors share the budget, and leaning either way trades color accuracy for crisp lines. Snow Ember and Eclipse Cliff were added after all of it.
+The defaults were chosen by scoring eight pictures, among them the Great Wave, Utamaro, Mucha's *Byzantine Head* and Pepper, so they may suit some styles better than others. *Job* and the Van Gogh were added afterwards. They played no part in the lines and colors, but the color details were worked out on all six, with *Job*'s lips and background pattern in view. The smoothing choice (step 8) was worked out on 17 pictures: these six, four posters and a Sharaku print, and six famous paintings. The color matching (step 9) was worked out on those 17 and Snow Village. Their scores are all in [bench/results.md](../bench/results.md). In a single SVG, lines and colors share the budget, and leaning either way trades color accuracy for crisp lines. Glacier Bells and Tideglass Cathedral were added after all of it.
 
 ## Costs and limits
 

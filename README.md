@@ -22,9 +22,9 @@ Close-ups, with the traces drawn at twice the working size the way a vector woul
 
 *Fine Wind, Clear Morning* ("Red Fuji", c. 1831), Katsushika Hokusai. [Full comparison](docs/hokusai-red-fuji.jpg) · [Original](examples/hokusai-red-fuji.jpg) · [celtrace SVG](examples/out/hokusai-red-fuji.131072.celtrace.svg)
 
-![Close-up of the face and glowing ember in Snow Ember with the original, vtracer, and celtrace side by side](docs/snow-ember-zoom.jpg)
+![Close-up of the face in Glacier Bells with the original, vtracer, and celtrace side by side](docs/glacier-bells-zoom.jpg)
 
-Snow Ember (2026), made with Krea 2. celtrace keeps the smile, the outlines of the eyes and the star earrings. The glowing amber eyes come out duller in both traces. [Full comparison](docs/snow-ember.jpg) · [Original](examples/snow-ember.jpg) · [celtrace SVG](examples/out/snow-ember.131072.celtrace.svg)
+Glacier Bells (2026), made for this project with Krea 2. celtrace keeps the outlines of both eyes, the teal of one, and the mouth; vtracer loses the eyes. [Full comparison](docs/glacier-bells.jpg) · [Original](examples/glacier-bells.png) · [celtrace SVG](examples/out/glacier-bells.131072.celtrace.svg)
 
 ![Close-up of the faces in Utamaro's Three Beauties of the Present Time with the original, vtracer, and celtrace side by side](docs/utamaro-zoom.jpg)
 
@@ -34,23 +34,19 @@ Snow Ember (2026), made with Krea 2. celtrace keeps the smile, the outlines of t
 
 *Job* (1896), Alphonse Mucha. The flat colors and dark lines around the face make it easy to see what the ink layer contributes. [Full comparison](docs/mucha-job.jpg) · [Original](examples/mucha-job.jpg) · [celtrace SVG](examples/out/mucha-job.131072.celtrace.svg)
 
-![Close-up of the face in Eclipse Cliff with the original, vtracer, and celtrace side by side](docs/eclipse-cliff-zoom.jpg)
+![Close-up of the face in Tideglass Cathedral with the original, vtracer, and celtrace side by side](docs/tideglass-cathedral-zoom.jpg)
 
-Eclipse Cliff (2026), made with Krea 2. The face is a small part of a wide picture. celtrace keeps the eye and the beads in her hair, which vtracer leaves out. [Full comparison](docs/eclipse-cliff.jpg) · [Original](examples/eclipse-cliff.jpg) · [celtrace SVG](examples/out/eclipse-cliff.131072.celtrace.svg)
+Tideglass Cathedral (2026), made for this project with Krea 2. celtrace keeps both teal eyes with their outlines, the highlight on the nose and the earring; vtracer turns the eyes into dark blobs. [Full comparison](docs/tideglass-cathedral.jpg) · [Original](examples/tideglass-cathedral.png) · [celtrace SVG](examples/out/tideglass-cathedral.131072.celtrace.svg)
 
 ![Close-up of the face and hat in Toulouse-Lautrec's Ambassadeurs: Aristide Bruant with the original, vtracer, and celtrace side by side](docs/aristide-bruant-zoom.jpg)
 
 *Ambassadeurs: Aristide Bruant* (1892), Henri de Toulouse-Lautrec. Here vtracer's structure score is a little higher at this budget (see [Results](#results)), while celtrace draws the outlines of the face and hat. [Full comparison](docs/aristide-bruant.jpg) · [Original](examples/aristide-bruant.jpg) · [celtrace SVG](examples/out/aristide-bruant.131072.celtrace.svg)
 
-![Close-up of Pepper's face in David Revoy's Pepper and Carrot with the original, vtracer, and celtrace side by side](docs/pepper-bergen-zoom.jpg)
-
-*Pepper and Carrot in traditional clothing of Bergen* (2024), David Revoy, CC BY 4.0. [Full comparison](docs/pepper-bergen.jpg) · [Original](examples/pepper-bergen.jpg) · [celtrace SVG](examples/out/pepper-bergen.131072.celtrace.svg)
-
 ![Close-up of the face in Snow Village with the original, vtracer, and celtrace side by side](docs/snow-village-zoom.jpg)
 
 Snow Village (2026), made for this project with Krea 2. Its outlines are painted out before the colors are traced, and strict color matching (step 9) keeps the skin pink instead of letting it run into the pale hair. [Full comparison](docs/snow-village.jpg) · [Original](examples/snow-village.jpg) · [celtrace SVG](examples/out/snow-village.131072.celtrace.svg)
 
-Comparisons for the other ten test pictures, among them *The Scream*, *The Birth of Venus* and Van Gogh's *Self-Portrait with a Straw Hat*, are in [docs/](docs).
+Comparisons for the other eleven test pictures, among them *The Scream*, *The Birth of Venus* and Van Gogh's *Self-Portrait with a Straw Hat*, are in [docs/](docs).
 
 ## Install
 
@@ -129,18 +125,16 @@ The better score in each pair is bold. The pictures shown above:
 | vermeer-pearl-earring | 32K | 5.08 | **0.4380** | **4.78** | 0.4274 |
 | hokusai-red-fuji | 128K | 6.59 | 0.3638 | **5.27** | **0.3955** |
 | hokusai-red-fuji | 32K | 9.20 | 0.3226 | **7.88** | **0.3400** |
-| snow-ember | 128K | 9.82 | 0.6132 | **7.11** | **0.6688** |
-| snow-ember | 32K | 15.64 | 0.5592 | **12.61** | **0.5658** |
+| glacier-bells | 128K | 4.90 | 0.6245 | **3.96** | **0.6706** |
+| glacier-bells | 32K | 7.72 | 0.5525 | **6.98** | **0.5593** |
 | utamaro | 128K | 3.07 | 0.6292 | **2.64** | **0.6698** |
 | utamaro | 32K | 4.22 | 0.5713 | **3.79** | **0.5909** |
 | mucha-job | 128K | 4.82 | 0.6316 | **3.95** | **0.6575** |
 | mucha-job | 32K | 6.29 | 0.5719 | **5.23** | **0.5872** |
-| eclipse-cliff | 128K | 7.07 | 0.7015 | **5.49** | **0.7208** |
-| eclipse-cliff | 32K | 11.50 | 0.6188 | **9.95** | **0.6331** |
+| tideglass-cathedral | 128K | 6.34 | 0.5915 | **4.95** | **0.6843** |
+| tideglass-cathedral | 32K | 8.93 | 0.5402 | **8.21** | **0.5591** |
 | aristide-bruant | 128K | 3.51 | **0.8349** | **3.21** | 0.8319 |
 | aristide-bruant | 32K | 7.73 | 0.7472 | **5.85** | **0.7645** |
-| pepper-bergen | 128K | 6.48 | 0.7302 | **5.02** | **0.7533** |
-| pepper-bergen | 32K | 9.22 | 0.6868 | **8.05** | **0.6881** |
 | snow-village | 128K | 4.35 | 0.7405 | **3.63** | **0.7732** |
 | snow-village | 32K | 7.52 | 0.6512 | **6.52** | **0.6718** |
 
@@ -151,7 +145,7 @@ The rest of the side-by-side images are in [docs/](docs), and every SVG is in [e
 Some caveats:
 
 - celtrace is made for drawn pictures with outlines: anime, comics, prints and posters. Photos and soft paintings gain little from the line layer.
-- The settings were tuned on 18 of these pictures, so they may suit some styles better than others. Snow Ember and Eclipse Cliff came afterwards.
+- The settings were tuned on 18 of these pictures, so they may suit some styles better than others. Glacier Bells and Tideglass Cathedral came afterwards.
 - Fine patterns cost many characters: at 128K, *Job* keeps only scraps of its pale background monograms.
 - A trace takes about 7 to 26 seconds on a laptop, around 2.5 times as long as the vtracer search.
 - celtrace picks its smoothing and color matching by the same color measure as the dE column, so that column leans its way. SSIM is the independent check.
@@ -184,7 +178,7 @@ It is built on [potrace](https://potrace.sourceforge.net/) by Peter Selinger, th
 
 celtrace is GPL-3.0-or-later, because potracer is GPL. See [LICENSE](LICENSE).
 
-The sample pictures in `examples/` were resized to 1200 px, the posters and some paintings after cropping to the edge of the print or painting, and they keep their own licenses:
+Most sample pictures in `examples/` were resized to 1200 px, the posters and some paintings after cropping to the edge of the print or painting, and they keep their own licenses:
 
 - `great-wave.jpg`: *The Great Wave off Kanagawa* (c. 1831), after Katsushika Hokusai. Public domain, [via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Great_Wave_off_Kanagawa2.jpg).
 - `utamaro.jpg`: *Three Beauties of the Present Time* (1793), Kitagawa Utamaro, Museum of Fine Arts, Boston. Public domain, [via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Utamaro_(1793)_Three_Beauties_of_the_Present_Time,_MFAB_21.6382.jpg).
@@ -204,5 +198,5 @@ The sample pictures in `examples/` were resized to 1200 px, the posters and some
 - `schiele-self-portrait.jpg`: *Self-Portrait with Physalis* (1912), Egon Schiele, Leopold Museum, Vienna, Google Art Project scan. Public domain, [via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Egon_Schiele_-_Self-Portrait_with_Physalis_-_Google_Art_Project.jpg).
 - `vermeer-pearl-earring.jpg`: *Girl with a Pearl Earring* (c. 1665), Johannes Vermeer, Mauritshuis. Public domain, [via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Girl_with_a_Pearl_Earring_-_670_-_Mauritshuis.jpg).
 - `snow-village.jpg`: Snow Village (2026), a girl in a snowy village made for this project with the Krea 2 image model.
-- `snow-ember.jpg`: Snow Ember (2026), a girl holding a glowing ember in the snow, made with the Krea 2 image model.
-- `eclipse-cliff.jpg`: Eclipse Cliff (2026), a girl on a sea cliff under a solar eclipse, made with the Krea 2 image model.
+- `glacier-bells.png`: Glacier Bells (2026), a girl on a snowy bell tower, made for this project with the Krea 2 image model. Cropped to the figure and kept at that size.
+- `tideglass-cathedral.png`: Tideglass Cathedral (2026), a girl in a flower crown by the water, made for this project with the Krea 2 image model. Cropped to the figure and kept at that size.
