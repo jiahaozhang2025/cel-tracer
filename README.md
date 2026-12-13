@@ -18,14 +18,6 @@ Close-ups, with the traces drawn at twice the working size the way a vector woul
 
 *Girl with a Pearl Earring* (c. 1665), Johannes Vermeer. A soft painting with no outlines, so the ink layer has little to follow; vtracer keeps slightly more structure here (see [Results](#results)). [Full comparison](docs/vermeer-pearl-earring.jpg) · [Original](examples/vermeer-pearl-earring.jpg) · [celtrace SVG](examples/out/vermeer-pearl-earring.131072.celtrace.svg)
 
-![Close-up of the snowy summit in Hokusai's Red Fuji with the original, vtracer, and celtrace side by side](docs/hokusai-red-fuji-zoom.jpg)
-
-*Fine Wind, Clear Morning* ("Red Fuji", c. 1831), Katsushika Hokusai. [Full comparison](docs/hokusai-red-fuji.jpg) · [Original](examples/hokusai-red-fuji.jpg) · [celtrace SVG](examples/out/hokusai-red-fuji.131072.celtrace.svg)
-
-![Close-up of the face in Glacier Bells with the original, vtracer, and celtrace side by side](docs/glacier-bells-zoom.jpg)
-
-Glacier Bells (2026), made for this project with Krea 2. celtrace keeps the outlines of both eyes, the teal of one, and the mouth; vtracer loses the eyes. [Full comparison](docs/glacier-bells.jpg) · [Original](examples/glacier-bells.png) · [celtrace SVG](examples/out/glacier-bells.131072.celtrace.svg)
-
 ![Close-up of the faces in Utamaro's Three Beauties of the Present Time with the original, vtracer, and celtrace side by side](docs/utamaro-zoom.jpg)
 
 *Three Beauties of the Present Time* (1793), Kitagawa Utamaro. [Full comparison](docs/utamaro.jpg) · [Original](examples/utamaro.jpg) · [celtrace SVG](examples/out/utamaro.131072.celtrace.svg)
