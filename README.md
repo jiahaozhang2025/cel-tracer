@@ -6,7 +6,7 @@ Give celtrace a drawing and a size limit, and it hands back an SVG that still lo
 
 *The Great Wave off Kanagawa* (c. 1831), Katsushika Hokusai. Both tracers get 131,072 characters. [Original](examples/great-wave.jpg) · [celtrace SVG](examples/out/great-wave.131072.celtrace.svg) · [Close-up](docs/great-wave-zoom.jpg) · [More examples](#examples)
 
-Most tracers turn a picture into color regions only. When the file has to stay small, the line art dissolves into blobs, and the line art is what the eye reads first in a drawing. celtrace traces lines and colors separately, the way an artist inks and then paints, and splits one size budget between them.
+Most tracers turn a picture into color regions only. When the file has to stay small, the line art dissolves into blobs, and the line art is what the eye reads first in a drawing. celtrace traces lines and colors separately, the way an artist inks and then paints, and splits one size budget between them. The name comes from animation cels, the clear sheets of hand-drawn animation with outlines inked on the front and flat color painted behind.
 
 Nothing is tuned per picture: there is no face detector and there are no hand-picked regions. A single detail setting drives everything, and a search finds the highest detail whose SVG still fits.
 
