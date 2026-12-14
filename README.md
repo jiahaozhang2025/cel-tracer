@@ -1,6 +1,12 @@
-# celtrace
+<div align="center">
 
-Give celtrace a drawing and a size limit, and it hands back an SVG that still looks hand-inked.
+  <h1>cel-tracer</h1>
+
+  <p>
+    <strong>Illustration to Ink-and-Paint SVG Converter</strong>
+  </p>
+
+</div>
 
 ![Hokusai's Great Wave off Kanagawa with the original, vtracer, and celtrace side by side](docs/great-wave.jpg)
 
@@ -78,7 +84,7 @@ Every step in full, with the numbers behind both demos: [docs/how-it-works.md](d
 ## Install
 
 ```
-pip install git+https://github.com/jiahaozhang2025/celtrace
+pip install git+https://github.com/jiahaozhang2025/cel-tracer
 ```
 
 This needs Python 3.10 or newer. Its dependencies are numpy, OpenCV, Pillow, [potracer](https://github.com/tatarize/potrace) and [vtracer](https://github.com/visioncortex/vtracer).
