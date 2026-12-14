@@ -1,6 +1,6 @@
-"""Trace every picture in examples/ with celtrace and with budget-fitted vtracer, score both, and draw comparisons.
+"""Trace every picture in examples/ with cel-tracer and with budget-fitted vtracer, score both, and draw comparisons.
 
-Writes examples/out/<name>.<budget>.{celtrace,vtracer}.svg, docs/<name>.jpg and <name>-zoom.jpg (at the first
+Writes examples/out/<name>.<budget>.{cel-tracer,vtracer}.svg, docs/<name>.jpg and <name>-zoom.jpg (at the first
 budget) and bench/results.md.
 
 usage: python bench/compare.py [--budgets 131072 32768] [--only NAME ...] [--jobs N]
@@ -21,8 +21,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from celtrace import trace  # noqa: E402
-from celtrace.score import reference, render, score  # noqa: E402
+from cel_tracer import trace  # noqa: E402
+from cel_tracer.score import reference, render, score  # noqa: E402
 from vtracer_fit import vtracer_fit  # noqa: E402
 
 PANEL_H = 720
@@ -106,16 +106,16 @@ def main() -> int:
         for i, budget in enumerate(a.budgets):
             got = done[pic, budget] if done else run((pic, budget))
             ours, base, so, sb, t_base, t_ours, smooth, detail = got
-            (out_dir / f'{pic.stem}.{budget}.celtrace.svg').write_text(ours, encoding='utf-8')
+            (out_dir / f'{pic.stem}.{budget}.cel-tracer.svg').write_text(ours, encoding='utf-8')
             (out_dir / f'{pic.stem}.{budget}.vtracer.svg').write_text(base, encoding='utf-8')
             rows.append((pic.stem, budget, len(base), sb, len(ours), so, t_base, t_ours))
             print(f'{pic.stem} @ {budget:,}: vtracer {len(base):,} chars dE {sb["dE"]:.2f} SSIM {sb["ssim"]:.4f} '
-                  f'({t_base:.0f}s) | celtrace {len(ours):,} chars dE {so["dE"]:.2f} SSIM {so["ssim"]:.4f} '
+                  f'({t_base:.0f}s) | cel-tracer {len(ours):,} chars dE {so["dE"]:.2f} SSIM {so["ssim"]:.4f} '
                   f'({t_ours:.0f}s, smoothing {smooth}, detail {detail:.3f})', flush=True)
             if i == 0:
                 k = f'{budget // 1024}K'
                 side_by_side([panel(ref, 'original'), panel(render(base, W, H), f'vtracer, {k} chars'),
-                              panel(render(ours, W, H), f'celtrace, {k} chars')]).save(docs / f'{pic.stem}.jpg', quality=88)
+                              panel(render(ours, W, H), f'cel-tracer, {k} chars')]).save(docs / f'{pic.stem}.jpg', quality=88)
                 if pic.stem in ZOOM:
                     # Close-up: the traces drawn at twice the size, as a vector would be.
                     x0, y0, x1, y1 = ZOOM[pic.stem]
@@ -124,10 +124,10 @@ def main() -> int:
                     crop = lambda a: a[box[1]:box[3], box[0]:box[2]]
                     side_by_side([panel(crop(big), 'original'),
                                   panel(crop(render(base, 2 * W, 2 * H)), 'vtracer'),
-                                  panel(crop(render(ours, 2 * W, 2 * H)), 'celtrace')]
+                                  panel(crop(render(ours, 2 * W, 2 * H)), 'cel-tracer')]
                                  ).save(docs / f'{pic.stem}-zoom.jpg', quality=88)
 
-    lines = ['| Picture | Budget | vtracer dE | vtracer SSIM | celtrace dE | celtrace SSIM |',
+    lines = ['| Picture | Budget | vtracer dE | vtracer SSIM | cel-tracer dE | cel-tracer SSIM |',
              '|---|---:|---:|---:|---:|---:|']
     results = ROOT / 'bench' / 'results.md'
     table = {}

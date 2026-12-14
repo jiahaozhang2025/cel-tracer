@@ -6,10 +6,10 @@ import cv2
 import numpy as np
 import pytest
 
-import celtrace
-from celtrace.cli import main
-from celtrace.core import GAIN, Tracer, find_background, settings
-from celtrace.svgpath import join_commands, nums, vtracer_text
+import cel_tracer
+from cel_tracer.cli import main
+from cel_tracer.core import GAIN, Tracer, find_background, settings
+from cel_tracer.svgpath import join_commands, nums, vtracer_text
 
 WORK = 320  # small working size keeps the tests quick
 
@@ -120,7 +120,7 @@ def test_transparency_is_background():
 
 @pytest.mark.parametrize('budget', [2_000, 3_300])  # full detail needs about 3,700
 def test_trace_fits_budget(budget):
-    t = celtrace.trace(cartoon(), budget, work=WORK)
+    t = cel_tracer.trace(cartoon(), budget, work=WORK)
     assert len(t.svg) <= budget
     root = ET.fromstring(t.svg)
     assert root.tag.endswith('svg') and root.get('viewBox') == f'0 0 {WORK} {WORK}'
@@ -129,28 +129,28 @@ def test_trace_fits_budget(budget):
 
 
 def test_more_budget_more_detail():
-    small = celtrace.trace(cartoon(), 2_000, work=WORK)
-    big = celtrace.trace(cartoon(), 10**9, work=WORK)
+    small = cel_tracer.trace(cartoon(), 2_000, work=WORK)
+    big = cel_tracer.trace(cartoon(), 10**9, work=WORK)
     assert big.detail == 1.0 > small.detail and len(big.svg) > len(small.svg)
 
 
 def test_split_gives_two_layers_each_in_budget():
-    t = celtrace.trace(cartoon(), 1_200, split=True, work=WORK)
+    t = cel_tracer.trace(cartoon(), 1_200, split=True, work=WORK)
     assert len(t.svg) <= 1_200 and len(t.lines_svg) <= 1_200 and t.strokes > 0
     ET.fromstring(t.svg)
     ET.fromstring(t.lines_svg)
 
 
 def test_fixed_detail_and_no_lines():
-    t = celtrace.trace(cartoon(), 10**9, work=WORK, detail=0.5, lines=False)
+    t = cel_tracer.trace(cartoon(), 10**9, work=WORK, detail=0.5, lines=False)
     assert t.detail == 0.5 and t.strokes == 0
 
 
 def test_looks_like_the_picture():
     pytest.importorskip('resvg_py')
-    from celtrace.score import render, score
+    from cel_tracer.score import render, score
     img = cartoon()
-    t = celtrace.trace(img, 3_300, work=WORK)
+    t = cel_tracer.trace(img, 3_300, work=WORK)
     s = score(img, t.svg, work=WORK)
     assert s['dE'] < 6 and s['ssim'] > 0.8
     # The page is left out, so it renders as the background it is drawn on.
@@ -175,12 +175,12 @@ def pale_spot_cartoon():
 @pytest.mark.parametrize('split', [False, True])
 def test_color_details_bring_back_a_lost_spot_on_top_of_the_same_trace(split):
     pytest.importorskip('resvg_py')
-    from celtrace.score import render
+    from cel_tracer.score import render
 
     img, (x, y), green = pale_spot_cartoon()
     budget, detail = 20_000, 0.0  # a fixed detail that loses the spot; the details get budget // 20
-    plain = celtrace.trace(img, budget, work=WORK, split=split, detail=detail, color_details=False)
-    spot = celtrace.trace(img, budget, work=WORK, split=split, detail=detail)  # on by default
+    plain = cel_tracer.trace(img, budget, work=WORK, split=split, detail=detail, color_details=False)
+    spot = cel_tracer.trace(img, budget, work=WORK, split=split, detail=detail)  # on by default
     assert 0 < spot.color_details
     if split:
         assert spot.svg == plain.svg  # the details ride on the top (lines) SVG
@@ -202,10 +202,10 @@ def test_color_details_bring_back_a_lost_spot_on_top_of_the_same_trace(split):
 def test_color_details_ride_on_a_fitting_trace_within_budget():
     img, _, _ = red_dot_cartoon()
     for budget in (2_000, 3_000):
-        spot = celtrace.trace(img, budget, work=WORK)
+        spot = cel_tracer.trace(img, budget, work=WORK)
         assert len(spot.svg) <= budget
         # Underneath is the plain trace of the detail level the search kept, unchanged.
-        under = celtrace.trace(img, 10**9, work=WORK, detail=spot.detail, smooth=spot.smooth, color_details=False)
+        under = cel_tracer.trace(img, 10**9, work=WORK, detail=spot.detail, smooth=spot.smooth, color_details=False)
         assert spot.svg.startswith(under.svg.removesuffix('</svg>'))
 
 
@@ -220,11 +220,11 @@ def pale_pattern_cartoon():
 
 def test_color_details_bring_back_a_thin_pale_line():
     pytest.importorskip('resvg_py')
-    from celtrace.score import render
+    from cel_tracer.score import render
 
     img, (x, y), teal = pale_pattern_cartoon()
-    plain = celtrace.trace(img, 20_000, work=WORK, detail=0.0, color_details=False)
-    spot = celtrace.trace(img, 20_000, work=WORK, detail=0.0)
+    plain = cel_tracer.trace(img, 20_000, work=WORK, detail=0.0, color_details=False)
+    spot = cel_tracer.trace(img, 20_000, work=WORK, detail=0.0)
     out_plain, out_spot = render(plain.svg, WORK, WORK), render(spot.svg, WORK, WORK)
     # Along the left side of the square: lost in the plain trace, drawn by the details.
     side = np.s_[y - 15:y + 15, x - 1:x + 2]
@@ -242,30 +242,30 @@ def dull_stripes():
 
 def test_weaker_smoothing_kept_only_when_it_pays():
     pytest.importorskip('resvg_py')
-    from celtrace.score import score
+    from cel_tracer.score import score
 
     stripes = dull_stripes()
-    auto = celtrace.trace(stripes, 8_000, work=WORK)
-    strong = celtrace.trace(stripes, 8_000, work=WORK, smooth=14)
+    auto = cel_tracer.trace(stripes, 8_000, work=WORK)
+    strong = cel_tracer.trace(stripes, 8_000, work=WORK, smooth=14)
     assert auto.smooth < 14 and strong.smooth == 14
     assert score(stripes, auto.svg, work=WORK)['dE'] < score(stripes, strong.svg, work=WORK)['dE']
     # On a clean cartoon either may win (with strict color matching the weaker one can edge ahead),
     # but a weaker smoothing is only kept when it comes GAIN closer in color.
     face = cartoon()
-    auto, strong = (celtrace.trace(face, 8_000, work=WORK, smooth=s) for s in (None, 14))
+    auto, strong = (cel_tracer.trace(face, 8_000, work=WORK, smooth=s) for s in (None, 14))
     e_auto, e_strong = (score(face, t.svg, work=WORK)['dE'] for t in (auto, strong))
     assert auto.smooth == 14 or e_auto <= (1 - GAIN) * e_strong
 
 
 def test_fixed_detail_or_smoothing_is_not_searched():
     img = dull_stripes()
-    assert celtrace.trace(img, 8_000, work=WORK, detail=0.5).smooth == 14
-    fixed = celtrace.trace(img, 8_000, work=WORK, smooth=3)
+    assert cel_tracer.trace(img, 8_000, work=WORK, detail=0.5).smooth == 14
+    fixed = cel_tracer.trace(img, 8_000, work=WORK, smooth=3)
     assert fixed.smooth == 3 and len(fixed.svg) <= 8_000
 
 
 def test_faster_path_search_finds_potracers_paths():
-    from celtrace import _potrace_fast
+    from cel_tracer import _potrace_fast
     rng = np.random.default_rng(3)
     blobs = cv2.dilate((rng.random((120, 160)) < 0.02).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
     blobs[40:80, 50:110] ^= True  # a block with holes where blobs were, and blobs inside those holes
@@ -279,7 +279,7 @@ def test_faster_path_search_finds_potracers_paths():
 
 def test_potrace_pieces_place_each_piece_at_its_offset():
     import potrace
-    from celtrace.svgpath import potrace_pieces, potrace_text
+    from cel_tracer.svgpath import potrace_pieces, potrace_text
     a = potrace.Bitmap(~np.pad(np.ones((3, 4), bool), 1)).trace()
     b = potrace.Bitmap(~np.pad(np.ones((5, 2), bool), 1)).trace()
     both = parse_relative(potrace_pieces([(a, 10, 20), (b, 107, 3)]))
@@ -293,7 +293,7 @@ def test_color_details_ignore_rgb_behind_transparency(tmp_path):
     src, out = tmp_path / 'transparent.png', tmp_path / 'trace.svg'
     cv2.imwrite(str(src), cv2.cvtColor(img, cv2.COLOR_RGBA2BGRA))
     assert main([str(src), str(out), '--work', str(WORK), '--no-lines', '-q']) == 0
-    assert out.read_text() == celtrace.trace(img, work=WORK, lines=False, color_details=False).svg
+    assert out.read_text() == cel_tracer.trace(img, work=WORK, lines=False, color_details=False).svg
 
 
 def test_cli_can_leave_color_details_out(tmp_path):
@@ -316,23 +316,23 @@ def test_cli_writes_files(tmp_path):
 def test_plain_background_drawn_back_unless_transparent():
     page = (236, 228, 210)  # cream paper
     img = cartoon(page=page)
-    kept = celtrace.trace(img, 10**9, work=WORK, detail=0.3)
-    gone = celtrace.trace(img, 10**9, work=WORK, detail=0.3, transparent=True)
+    kept = cel_tracer.trace(img, 10**9, work=WORK, detail=0.3)
+    gone = cel_tracer.trace(img, 10**9, work=WORK, detail=0.3, transparent=True)
     ground = f'<path fill="#ece4d2" d="M0 0H{WORK}V{WORK}H0z"/>'
     assert ground in kept.svg and ground not in gone.svg
-    split = celtrace.trace(img, 10**9, work=WORK, detail=0.3, split=True)
+    split = cel_tracer.trace(img, 10**9, work=WORK, detail=0.3, split=True)
     assert ground in split.svg and ground not in split.lines_svg
 
 
 def test_transparent_pixels_never_get_a_ground():
     rgba = np.dstack([cartoon(), np.full((400, 400), 255, np.uint8)])
     rgba[:40] = 0
-    t = celtrace.trace(rgba, 10**9, work=WORK, detail=0.3)
+    t = cel_tracer.trace(rgba, 10**9, work=WORK, detail=0.3)
     assert 'M0 0H' not in t.svg
 
 
 def test_tiny_budget_reaches_below_zero():
-    t = celtrace.trace(cartoon(), 1_000, work=WORK)
+    t = cel_tracer.trace(cartoon(), 1_000, work=WORK)
     assert len(t.svg) <= 1_000 and t.detail < 0
     lo = settings(-1.0)
     assert 0.07 < lo['cs'] < 0.09 and lo['speckle'] > settings(0.0)['speckle']

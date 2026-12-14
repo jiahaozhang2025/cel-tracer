@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "celtrace"
+name = "cel-tracer"
 version = "0.1.0"
 description = "Illustration to ink-and-paint SVG converter: ink lines over flat colors, fitted to a size budget"
 readme = "README.md"
@@ -29,13 +29,13 @@ bench = ["resvg-py>=0.5"]
 test = ["pytest>=8", "resvg-py>=0.5"]
 
 [project.scripts]
-celtrace = "celtrace.cli:main"
+cel-tracer = "cel_tracer.cli:main"
 
 [project.urls]
 Repository = "https://github.com/jiahaozhang2025/cel-tracer"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/celtrace"]
+packages = ["src/cel_tracer"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "README.md", "LICENSE"]

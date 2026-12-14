@@ -1,4 +1,4 @@
-| Picture | Budget | vtracer dE | vtracer SSIM | celtrace dE | celtrace SSIM |
+| Picture | Budget | vtracer dE | vtracer SSIM | cel-tracer dE | cel-tracer SSIM |
 |---|---:|---:|---:|---:|---:|
 | aristide-bruant | 128K | 3.51 | **0.8349** | **3.21** | 0.8319 |
 | aristide-bruant | 32K | 7.73 | 0.7472 | **5.85** | **0.7645** |

@@ -1,4 +1,4 @@
-"""celtrace IN OUT.svg: trace an illustration into an SVG that fits a size budget."""
+"""cel-tracer IN OUT.svg: trace an illustration into an SVG that fits a size budget."""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +12,7 @@ from .core import DEFAULT_BUDGET, trace
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
-        prog='celtrace',
+        prog='cel-tracer',
         description='Trace an illustration into SVG: ink lines on top, flat color regions under them, '
                     'at the most detail that fits a size budget.')
     ap.add_argument('src', help='picture to trace (PNG, JPEG, ...; transparency is kept as background)')
@@ -37,7 +37,7 @@ def main(argv=None) -> int:
                     help='leave a plain background out (transparent pixels always are), for a figure to lay '
                          'over something else')
     ap.add_argument('-q', '--quiet', action='store_true', help='print only the result line')
-    ap.add_argument('--version', action='version', version=f'celtrace {__version__}')
+    ap.add_argument('--version', action='version', version=f'cel-tracer {__version__}')
     a = ap.parse_args(argv)
 
     if a.detail is not None and not -1 <= a.detail <= 1:

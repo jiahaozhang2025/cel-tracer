@@ -5,9 +5,9 @@
   SSIM  structural similarity of lightness; higher is better (1 is identical)
 
 Both are measured at the tracer's working size, on white. Needs resvg-py:
-pip install "celtrace[bench]".
+pip install "cel-tracer[bench]".
 
-usage: python -m celtrace.score ORIGINAL a.svg [b.svg ...]
+usage: python -m cel_tracer.score ORIGINAL a.svg [b.svg ...]
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ def render(svg: str, width: int, height: int) -> np.ndarray:
     try:
         import resvg_py
     except ImportError as e:  # pragma: no cover
-        raise ImportError('scoring needs resvg-py: pip install "celtrace[bench]"') from e
+        raise ImportError('scoring needs resvg-py: pip install "cel-tracer[bench]"') from e
     png = resvg_py.svg_to_bytes(svg_string=svg, background='#ffffff', width=width, height=height)
     img = Image.open(io.BytesIO(bytes(png))).convert('RGB')
     if img.size != (width, height):  # resvg may round the size by a pixel

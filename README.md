@@ -8,11 +8,11 @@
 
 </div>
 
-![Hokusai's Great Wave off Kanagawa with the original, vtracer, and celtrace side by side](docs/great-wave.jpg)
+![Hokusai's Great Wave off Kanagawa with the original, vtracer, and cel-tracer side by side](docs/great-wave.jpg)
 
-*The Great Wave off Kanagawa* (c. 1831), Katsushika Hokusai. Both tracers get 131,072 characters. [Original](examples/great-wave.jpg) · [celtrace SVG](examples/out/great-wave.131072.celtrace.svg) · [Close-up](docs/great-wave-zoom.jpg) · [More examples](#examples)
+*The Great Wave off Kanagawa* (c. 1831), Katsushika Hokusai. Both tracers get 131,072 characters. [Original](examples/great-wave.jpg) · [cel-tracer SVG](examples/out/great-wave.131072.cel-tracer.svg) · [Close-up](docs/great-wave-zoom.jpg) · [More examples](#examples)
 
-Most tracers turn a picture into color regions only. When the file has to stay small, the line art dissolves into blobs, and the line art is what the eye reads first in a drawing. celtrace traces lines and colors separately, the way an artist inks and then paints, and splits one size budget between them. The name comes from animation cels, the clear sheets of hand-drawn animation with outlines inked on the front and flat color painted behind.
+Most tracers turn a picture into color regions only. When the file has to stay small, the line art dissolves into blobs, and the line art is what the eye reads first in a drawing. cel-tracer traces lines and colors separately, the way an artist inks and then paints, and splits one size budget between them. The name comes from animation cels, the clear sheets of hand-drawn animation with outlines inked on the front and flat color painted behind.
 
 ## Examples
 
@@ -21,38 +21,38 @@ Close-ups, with the traces drawn at twice the working size the way a vector woul
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="docs/vermeer-pearl-earring-zoom.jpg"><img src="docs/vermeer-pearl-earring-zoom.jpg" alt="Close-up of the face and pearl in Vermeer's Girl with a Pearl Earring with the original, vtracer, and celtrace side by side"></a>
+<a href="docs/vermeer-pearl-earring-zoom.jpg"><img src="docs/vermeer-pearl-earring-zoom.jpg" alt="Close-up of the face and pearl in Vermeer's Girl with a Pearl Earring with the original, vtracer, and cel-tracer side by side"></a>
 <br>
-<em>Girl with a Pearl Earring</em> (c. 1665), Johannes Vermeer. A soft painting with no outlines, so the ink layer has little to follow; vtracer keeps slightly more structure here (see <a href="#results">Results</a>). <a href="docs/vermeer-pearl-earring.jpg">Full comparison</a> · <a href="examples/vermeer-pearl-earring.jpg">Original</a> · <a href="examples/out/vermeer-pearl-earring.131072.celtrace.svg">celtrace SVG</a>
+<em>Girl with a Pearl Earring</em> (c. 1665), Johannes Vermeer. A soft painting with no outlines, so the ink layer has little to follow; vtracer keeps slightly more structure here (see <a href="#results">Results</a>). <a href="docs/vermeer-pearl-earring.jpg">Full comparison</a> · <a href="examples/vermeer-pearl-earring.jpg">Original</a> · <a href="examples/out/vermeer-pearl-earring.131072.cel-tracer.svg">cel-tracer SVG</a>
 </td>
 <td width="50%" valign="top">
-<a href="docs/utamaro-zoom.jpg"><img src="docs/utamaro-zoom.jpg" alt="Close-up of the faces in Utamaro's Three Beauties of the Present Time with the original, vtracer, and celtrace side by side"></a>
+<a href="docs/utamaro-zoom.jpg"><img src="docs/utamaro-zoom.jpg" alt="Close-up of the faces in Utamaro's Three Beauties of the Present Time with the original, vtracer, and cel-tracer side by side"></a>
 <br>
-<em>Three Beauties of the Present Time</em> (1793), Kitagawa Utamaro. <a href="docs/utamaro.jpg">Full comparison</a> · <a href="examples/utamaro.jpg">Original</a> · <a href="examples/out/utamaro.131072.celtrace.svg">celtrace SVG</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="docs/mucha-job-zoom.jpg"><img src="docs/mucha-job-zoom.jpg" alt="Close-up of the woman's face in Mucha's Job with the original, vtracer, and celtrace side by side"></a>
-<br>
-<em>Job</em> (1896), Alphonse Mucha. The flat colors and dark lines around the face make it easy to see what the ink layer contributes. <a href="docs/mucha-job.jpg">Full comparison</a> · <a href="examples/mucha-job.jpg">Original</a> · <a href="examples/out/mucha-job.131072.celtrace.svg">celtrace SVG</a>
-</td>
-<td width="50%" valign="top">
-<a href="docs/tideglass-cathedral-zoom.jpg"><img src="docs/tideglass-cathedral-zoom.jpg" alt="Close-up of the face in Tideglass Cathedral with the original, vtracer, and celtrace side by side"></a>
-<br>
-Tideglass Cathedral (2026), made for this project with Krea 2. celtrace keeps both teal eyes with their outlines, the highlight on the nose and the earring; vtracer turns the eyes into dark blobs. <a href="docs/tideglass-cathedral.jpg">Full comparison</a> · <a href="examples/tideglass-cathedral.png">Original</a> · <a href="examples/out/tideglass-cathedral.131072.celtrace.svg">celtrace SVG</a>
+<em>Three Beauties of the Present Time</em> (1793), Kitagawa Utamaro. <a href="docs/utamaro.jpg">Full comparison</a> · <a href="examples/utamaro.jpg">Original</a> · <a href="examples/out/utamaro.131072.cel-tracer.svg">cel-tracer SVG</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="docs/aristide-bruant-zoom.jpg"><img src="docs/aristide-bruant-zoom.jpg" alt="Close-up of the face and hat in Toulouse-Lautrec's Ambassadeurs: Aristide Bruant with the original, vtracer, and celtrace side by side"></a>
+<a href="docs/mucha-job-zoom.jpg"><img src="docs/mucha-job-zoom.jpg" alt="Close-up of the woman's face in Mucha's Job with the original, vtracer, and cel-tracer side by side"></a>
 <br>
-<em>Ambassadeurs: Aristide Bruant</em> (1892), Henri de Toulouse-Lautrec. Here vtracer's structure score is a little higher at this budget (see <a href="#results">Results</a>), while celtrace draws the outlines of the face and hat. <a href="docs/aristide-bruant.jpg">Full comparison</a> · <a href="examples/aristide-bruant.jpg">Original</a> · <a href="examples/out/aristide-bruant.131072.celtrace.svg">celtrace SVG</a>
+<em>Job</em> (1896), Alphonse Mucha. The flat colors and dark lines around the face make it easy to see what the ink layer contributes. <a href="docs/mucha-job.jpg">Full comparison</a> · <a href="examples/mucha-job.jpg">Original</a> · <a href="examples/out/mucha-job.131072.cel-tracer.svg">cel-tracer SVG</a>
 </td>
 <td width="50%" valign="top">
-<a href="docs/snow-village-zoom.jpg"><img src="docs/snow-village-zoom.jpg" alt="Close-up of the face in Snow Village with the original, vtracer, and celtrace side by side"></a>
+<a href="docs/tideglass-cathedral-zoom.jpg"><img src="docs/tideglass-cathedral-zoom.jpg" alt="Close-up of the face in Tideglass Cathedral with the original, vtracer, and cel-tracer side by side"></a>
 <br>
-Snow Village (2026), made for this project with Krea 2. Its outlines are painted out before the colors are traced, and strict color matching (step 9) keeps the skin pink instead of letting it run into the pale hair. <a href="docs/snow-village.jpg">Full comparison</a> · <a href="examples/snow-village.jpg">Original</a> · <a href="examples/out/snow-village.131072.celtrace.svg">celtrace SVG</a>
+Tideglass Cathedral (2026), made for this project with Krea 2. cel-tracer keeps both teal eyes with their outlines, the highlight on the nose and the earring; vtracer turns the eyes into dark blobs. <a href="docs/tideglass-cathedral.jpg">Full comparison</a> · <a href="examples/tideglass-cathedral.png">Original</a> · <a href="examples/out/tideglass-cathedral.131072.cel-tracer.svg">cel-tracer SVG</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/aristide-bruant-zoom.jpg"><img src="docs/aristide-bruant-zoom.jpg" alt="Close-up of the face and hat in Toulouse-Lautrec's Ambassadeurs: Aristide Bruant with the original, vtracer, and cel-tracer side by side"></a>
+<br>
+<em>Ambassadeurs: Aristide Bruant</em> (1892), Henri de Toulouse-Lautrec. Here vtracer's structure score is a little higher at this budget (see <a href="#results">Results</a>), while cel-tracer draws the outlines of the face and hat. <a href="docs/aristide-bruant.jpg">Full comparison</a> · <a href="examples/aristide-bruant.jpg">Original</a> · <a href="examples/out/aristide-bruant.131072.cel-tracer.svg">cel-tracer SVG</a>
+</td>
+<td width="50%" valign="top">
+<a href="docs/snow-village-zoom.jpg"><img src="docs/snow-village-zoom.jpg" alt="Close-up of the face in Snow Village with the original, vtracer, and cel-tracer side by side"></a>
+<br>
+Snow Village (2026), made for this project with Krea 2. Its outlines are painted out before the colors are traced, and strict color matching (step 9) keeps the skin pink instead of letting it run into the pale hair. <a href="docs/snow-village.jpg">Full comparison</a> · <a href="examples/snow-village.jpg">Original</a> · <a href="examples/out/snow-village.131072.cel-tracer.svg">cel-tracer SVG</a>
 </td>
 </tr>
 </table>
@@ -92,15 +92,15 @@ This needs Python 3.10 or newer. Its dependencies are numpy, OpenCV, Pillow, [po
 ## Use
 
 ```
-celtrace drawing.png drawing.svg                        # at most 131,072 characters
-celtrace drawing.png drawing.svg --budget 30000
-celtrace drawing.png colors.svg --lines-out lines.svg   # two layers to stack, each within the budget
+cel-tracer drawing.png drawing.svg                        # at most 131,072 characters
+cel-tracer drawing.png drawing.svg --budget 30000
+cel-tracer drawing.png colors.svg --lines-out lines.svg   # two layers to stack, each within the budget
 ```
 
 ```python
-import celtrace
+import cel_tracer
 
-t = celtrace.trace('drawing.png', budget=50_000)   # a path, a PIL image or a uint8 array
+t = cel_tracer.trace('drawing.png', budget=50_000)   # a path, a PIL image or a uint8 array
 t.save('drawing.svg')
 print(len(t.svg), t.detail, t.strokes, t.regions)
 ```
@@ -117,7 +117,7 @@ print(len(t.svg), t.detail, t.strokes, t.regions)
 | `--no-color-details` | | Leaves out the color details: spots drawn again on top where the trace got their color wrong (see step 7), and fits the trace alone. |
 | `--transparent` | | Leaves a plain background out instead of drawing it as one flat shape, for a figure to lay over something else. Transparent pixels are always left out. |
 
-To score a trace against its picture: `pip install "celtrace[bench]"`, then run `python -m celtrace.score drawing.png drawing.svg`.
+To score a trace against its picture: `pip install "cel-tracer[bench]"`, then run `python -m cel_tracer.score drawing.png drawing.svg`.
 
 ## Results
 
@@ -128,7 +128,7 @@ Both tracers get the same budget and the same path packing. For vtracer, its res
 
 The better score in each pair is bold. The pictures shown above:
 
-| Picture | Budget | vtracer dE | vtracer SSIM | celtrace dE | celtrace SSIM |
+| Picture | Budget | vtracer dE | vtracer SSIM | cel-tracer dE | cel-tracer SSIM |
 |---|---:|---:|---:|---:|---:|
 | great-wave | 128K | 6.00 | 0.4868 | **5.85** | **0.5181** |
 | great-wave | 32K | 9.92 | 0.4233 | **8.57** | **0.4340** |
@@ -149,17 +149,17 @@ The better score in each pair is bold. The pictures shown above:
 | snow-village | 128K | 4.35 | 0.7405 | **3.63** | **0.7732** |
 | snow-village | 32K | 7.52 | 0.6512 | **6.52** | **0.6718** |
 
-Over all 20 test pictures at both budgets, 40 comparisons in [bench/results.md](bench/results.md), celtrace has lower color error in all 40 and higher structural similarity in 34. vtracer's structure is closer on the Vermeer and *The Scream* at both budgets, on *Aristide Bruant* at 128K and on Mucha's *Byzantine Head* at 32K.
+Over all 20 test pictures at both budgets, 40 comparisons in [bench/results.md](bench/results.md), cel-tracer has lower color error in all 40 and higher structural similarity in 34. vtracer's structure is closer on the Vermeer and *The Scream* at both budgets, on *Aristide Bruant* at 128K and on Mucha's *Byzantine Head* at 32K.
 
 The rest of the side-by-side images are in [docs/](docs), and every SVG is in [examples/out](examples/out). To run the comparison again: `pip install -e ".[bench]"`, then `python bench/compare.py`.
 
 Some caveats:
 
-- celtrace is made for drawn pictures with outlines: anime, comics, prints and posters. Photos and soft paintings gain little from the line layer.
+- cel-tracer is made for drawn pictures with outlines: anime, comics, prints and posters. Photos and soft paintings gain little from the line layer.
 - The settings were tuned on 18 of these pictures, so they may suit some styles better than others. Glacier Bells and Tideglass Cathedral came afterwards.
 - Fine patterns cost many characters: at 128K, *Job* keeps only scraps of its pale background monograms.
 - A trace takes about 7 to 26 seconds on a laptop, around 2.5 times as long as the vtracer search.
-- celtrace picks its smoothing and color matching by the same color measure as the dE column, so that column leans its way. SSIM is the independent check.
+- cel-tracer picks its smoothing and color matching by the same color measure as the dE column, so that column leans its way. SSIM is the independent check.
 - The scores are a check, not the goal. Look at the pictures.
 
 More on how the settings were chosen and what they cost is in [docs/how-it-works.md](docs/how-it-works.md).
@@ -174,7 +174,7 @@ The ink-and-paint split is not new:
 
 Fitting a trace to a size limit has been done before as well. In Kaggle's 2025 "Drawing with LLMs" competition, entrants bisected vtracer's settings to fit the byte limit.
 
-What celtrace adds is the combination in an open package:
+What cel-tracer adds is the combination in an open package:
 
 - lines and colors driven by one detail setting;
 - a line threshold that adapts to crowding;
@@ -187,7 +187,7 @@ It is built on [potrace](https://potrace.sourceforge.net/) by Peter Selinger, th
 
 ## License
 
-celtrace is GPL-3.0-or-later, because potracer is GPL. See [LICENSE](LICENSE).
+cel-tracer is GPL-3.0-or-later, because potracer is GPL. See [LICENSE](LICENSE).
 
 Most sample pictures in `examples/` were resized to 1200 px, the posters and some paintings after cropping to the edge of the print or painting, and they keep their own licenses:
 

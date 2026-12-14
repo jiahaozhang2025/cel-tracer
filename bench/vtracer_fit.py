@@ -1,6 +1,6 @@
 """The baseline: plain vtracer, its settings bisected to fit the same size budget.
 
-It gets the same compact path packing as celtrace, so the comparison is about the shapes,
+It gets the same compact path packing as cel-tracer, so the comparison is about the shapes,
 not about how numbers are written.
 """
 from __future__ import annotations
@@ -11,8 +11,8 @@ import numpy as np
 import vtracer
 from PIL import Image
 
-from celtrace.core import ImageLike, fit, load_rgba
-from celtrace.svgpath import vtracer_text
+from cel_tracer.core import ImageLike, fit, load_rgba
+from cel_tracer.svgpath import vtracer_text
 
 
 def vtracer_fit(image: ImageLike, budget: int, work: int = 1200) -> str:
