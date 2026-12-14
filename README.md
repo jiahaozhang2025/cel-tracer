@@ -8,9 +8,9 @@
 
 </div>
 
-![Hokusai's Great Wave off Kanagawa with the original, vtracer, and cel-tracer side by side](docs/great-wave.jpg)
+![Sharaku's Ōtani Oniji III as Yakko Edobei with the original, vtracer, and cel-tracer side by side](docs/sharaku.jpg)
 
-*The Great Wave off Kanagawa* (c. 1831), Katsushika Hokusai. Both tracers get 131,072 characters. [Original](examples/great-wave.jpg) · [cel-tracer SVG](examples/out/great-wave.131072.cel-tracer.svg) · [Close-up](docs/great-wave-zoom.jpg) · [More examples](#examples)
+*Ōtani Oniji III as Yakko Edobei* (1794), Tōshūsai Sharaku. [Original](examples/sharaku.jpg) · [cel-tracer SVG](examples/out/sharaku.131072.cel-tracer.svg) · [Close-up](docs/sharaku-zoom.jpg) · [More examples](#examples)
 
 Most tracers turn a picture into color regions only. When the file has to stay small, the line art dissolves into blobs, and the line art is what the eye reads first in a drawing. cel-tracer traces lines and colors separately, the way an artist inks and then paints, and splits one size budget between them. The name comes from animation cels, the clear sheets of hand-drawn animation with outlines inked on the front and flat color painted behind.
 
@@ -23,7 +23,7 @@ Close-ups, with the traces drawn at twice the working size the way a vector woul
 <td width="50%" valign="top">
 <a href="docs/vermeer-pearl-earring-zoom.jpg"><img src="docs/vermeer-pearl-earring-zoom.jpg" alt="Close-up of the face and pearl in Vermeer's Girl with a Pearl Earring with the original, vtracer, and cel-tracer side by side"></a>
 <br>
-<em>Girl with a Pearl Earring</em> (c. 1665), Johannes Vermeer. A soft painting with no outlines, so the ink layer has little to follow; vtracer keeps slightly more structure here (see <a href="#results">Results</a>). <a href="docs/vermeer-pearl-earring.jpg">Full comparison</a> · <a href="examples/vermeer-pearl-earring.jpg">Original</a> · <a href="examples/out/vermeer-pearl-earring.131072.cel-tracer.svg">cel-tracer SVG</a>
+<em>Girl with a Pearl Earring</em> (c. 1665), Johannes Vermeer. <a href="docs/vermeer-pearl-earring.jpg">Full comparison</a> · <a href="examples/vermeer-pearl-earring.jpg">Original</a> · <a href="examples/out/vermeer-pearl-earring.131072.cel-tracer.svg">cel-tracer SVG</a>
 </td>
 <td width="50%" valign="top">
 <a href="docs/utamaro-zoom.jpg"><img src="docs/utamaro-zoom.jpg" alt="Close-up of the faces in Utamaro's Three Beauties of the Present Time with the original, vtracer, and cel-tracer side by side"></a>
@@ -35,29 +35,29 @@ Close-ups, with the traces drawn at twice the working size the way a vector woul
 <td width="50%" valign="top">
 <a href="docs/mucha-job-zoom.jpg"><img src="docs/mucha-job-zoom.jpg" alt="Close-up of the woman's face in Mucha's Job with the original, vtracer, and cel-tracer side by side"></a>
 <br>
-<em>Job</em> (1896), Alphonse Mucha. The flat colors and dark lines around the face make it easy to see what the ink layer contributes. <a href="docs/mucha-job.jpg">Full comparison</a> · <a href="examples/mucha-job.jpg">Original</a> · <a href="examples/out/mucha-job.131072.cel-tracer.svg">cel-tracer SVG</a>
+<em>Job</em> (1896), Alphonse Mucha. <a href="docs/mucha-job.jpg">Full comparison</a> · <a href="examples/mucha-job.jpg">Original</a> · <a href="examples/out/mucha-job.131072.cel-tracer.svg">cel-tracer SVG</a>
 </td>
 <td width="50%" valign="top">
 <a href="docs/tideglass-cathedral-zoom.jpg"><img src="docs/tideglass-cathedral-zoom.jpg" alt="Close-up of the face in Tideglass Cathedral with the original, vtracer, and cel-tracer side by side"></a>
 <br>
-Tideglass Cathedral (2026), made for this project with Krea 2. cel-tracer keeps both teal eyes with their outlines, the highlight on the nose and the earring; vtracer turns the eyes into dark blobs. <a href="docs/tideglass-cathedral.jpg">Full comparison</a> · <a href="examples/tideglass-cathedral.png">Original</a> · <a href="examples/out/tideglass-cathedral.131072.cel-tracer.svg">cel-tracer SVG</a>
+Tideglass Cathedral (2026), made for this project with Krea 2. <a href="docs/tideglass-cathedral.jpg">Full comparison</a> · <a href="examples/tideglass-cathedral.png">Original</a> · <a href="examples/out/tideglass-cathedral.131072.cel-tracer.svg">cel-tracer SVG</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <a href="docs/aristide-bruant-zoom.jpg"><img src="docs/aristide-bruant-zoom.jpg" alt="Close-up of the face and hat in Toulouse-Lautrec's Ambassadeurs: Aristide Bruant with the original, vtracer, and cel-tracer side by side"></a>
 <br>
-<em>Ambassadeurs: Aristide Bruant</em> (1892), Henri de Toulouse-Lautrec. Here vtracer's structure score is a little higher at this budget (see <a href="#results">Results</a>), while cel-tracer draws the outlines of the face and hat. <a href="docs/aristide-bruant.jpg">Full comparison</a> · <a href="examples/aristide-bruant.jpg">Original</a> · <a href="examples/out/aristide-bruant.131072.cel-tracer.svg">cel-tracer SVG</a>
+<em>Ambassadeurs: Aristide Bruant</em> (1892), Henri de Toulouse-Lautrec. <a href="docs/aristide-bruant.jpg">Full comparison</a> · <a href="examples/aristide-bruant.jpg">Original</a> · <a href="examples/out/aristide-bruant.131072.cel-tracer.svg">cel-tracer SVG</a>
 </td>
 <td width="50%" valign="top">
 <a href="docs/snow-village-zoom.jpg"><img src="docs/snow-village-zoom.jpg" alt="Close-up of the face in Snow Village with the original, vtracer, and cel-tracer side by side"></a>
 <br>
-Snow Village (2026), made for this project with Krea 2. Its outlines are painted out before the colors are traced, and strict color matching (step 9) keeps the skin pink instead of letting it run into the pale hair. <a href="docs/snow-village.jpg">Full comparison</a> · <a href="examples/snow-village.jpg">Original</a> · <a href="examples/out/snow-village.131072.cel-tracer.svg">cel-tracer SVG</a>
+Snow Village (2026), made for this project with Krea 2. <a href="docs/snow-village.jpg">Full comparison</a> · <a href="examples/snow-village.jpg">Original</a> · <a href="examples/out/snow-village.131072.cel-tracer.svg">cel-tracer SVG</a>
 </td>
 </tr>
 </table>
 
-Comparisons for the other eleven test pictures, among them *The Scream*, *The Birth of Venus* and Van Gogh's *Self-Portrait with a Straw Hat*, are in [docs/](docs).
+Comparisons for the other thirteen test pictures, among them *The Great Wave off Kanagawa*, *The Scream* and Van Gogh's *Self-Portrait with a Straw Hat*, are in [docs/](docs).
 
 ## How it works
 
@@ -130,14 +130,10 @@ The better score in each pair is bold. The pictures shown above:
 
 | Picture | Budget | vtracer dE | vtracer SSIM | cel-tracer dE | cel-tracer SSIM |
 |---|---:|---:|---:|---:|---:|
-| great-wave | 128K | 6.00 | 0.4868 | **5.85** | **0.5181** |
-| great-wave | 32K | 9.92 | 0.4233 | **8.57** | **0.4340** |
+| sharaku | 128K | 3.68 | 0.6547 | **2.60** | **0.6730** |
+| sharaku | 32K | 4.98 | 0.5905 | **3.79** | **0.6063** |
 | vermeer-pearl-earring | 128K | 3.94 | **0.4562** | **3.22** | 0.4542 |
 | vermeer-pearl-earring | 32K | 5.08 | **0.4380** | **4.78** | 0.4274 |
-| hokusai-red-fuji | 128K | 6.59 | 0.3638 | **5.27** | **0.3955** |
-| hokusai-red-fuji | 32K | 9.20 | 0.3226 | **7.88** | **0.3400** |
-| glacier-bells | 128K | 4.90 | 0.6245 | **3.96** | **0.6706** |
-| glacier-bells | 32K | 7.72 | 0.5525 | **6.98** | **0.5593** |
 | utamaro | 128K | 3.07 | 0.6292 | **2.64** | **0.6698** |
 | utamaro | 32K | 4.22 | 0.5713 | **3.79** | **0.5909** |
 | mucha-job | 128K | 4.82 | 0.6316 | **3.95** | **0.6575** |
