@@ -53,6 +53,28 @@ Snow Village (2026), made for this project with Krea 2. Its outlines are painted
 
 Comparisons for the other eleven test pictures, among them *The Scream*, *The Birth of Venus* and Van Gogh's *Self-Portrait with a Straw Hat*, are in [docs/](docs).
 
+## How it works
+
+[![Animated: an eyelid in Mucha's Job measured against its 11-by-11 neighborhood, grown into a stroke, then traced as ink over flat colors](docs/how-it-works-ink.webp)](docs/how-it-works-ink.mp4)
+
+An eyelid in *Job* on its way through: which pixels become a stroke, how the stroke is inked, and how the ink sits over the colors. [Full-quality video](docs/how-it-works-ink.mp4) (59 s)
+
+[![Animated: Snow Village's face traced with loose and strict color matching, the path along which the cheek fades into the hair, the cost of each matching level, and where each test trace settled](docs/how-it-works-colors.webp)](docs/how-it-works-colors.mp4)
+
+Snow Village's face with loose and strict color matching (step 9), and where the budget search put each test trace. [Full-quality video](docs/how-it-works-colors.mp4) (38 s)
+
+1. **Prepare.** Scale the picture to 1,200 px and draw a plain background as one flat shape.
+2. **Find the strokes.** Keep the dark marks that stand out from their surroundings, with a higher bar where marks crowd together.
+3. **Ink.** Trace the strokes with potrace, in up to four inks.
+4. **Clean the colors.** Smooth away texture and paint out the strokes.
+5. **Fill.** Trace the colors with vtracer as stacked flat regions under the ink.
+6. **Fit.** One detail level drives both layers, and a search finds the highest level whose SVG fits the budget.
+7. **Color details.** Spots the trace got the wrong color are drawn again on top, in the room left.
+8. **Smoothing.** Weaker smoothing is tried, and kept only if the trace comes clearly closer in color.
+9. **Color matching.** Colors are matched more strictly as the detail level rises, so a soft fade from skin to hair stays two colors.
+
+Every step in full, with the numbers behind both demos: [docs/how-it-works.md](docs/how-it-works.md).
+
 ## Install
 
 ```
@@ -90,28 +112,6 @@ print(len(t.svg), t.detail, t.strokes, t.regions)
 | `--transparent` | | Leaves a plain background out instead of drawing it as one flat shape, for a figure to lay over something else. Transparent pixels are always left out. |
 
 To score a trace against its picture: `pip install "celtrace[bench]"`, then run `python -m celtrace.score drawing.png drawing.svg`.
-
-## How it works
-
-[![Animated: an eyelid in Mucha's Job measured against its 11-by-11 neighborhood, grown into a stroke, then traced as ink over flat colors](docs/how-it-works-ink.webp)](docs/how-it-works-ink.mp4)
-
-An eyelid in *Job* on its way through: which pixels become a stroke, how the stroke is inked, and how the ink sits over the colors. [Full-quality video](docs/how-it-works-ink.mp4) (59 s)
-
-[![Animated: Snow Village's face traced with loose and strict color matching, the path along which the cheek fades into the hair, the cost of each matching level, and where each test trace settled](docs/how-it-works-colors.webp)](docs/how-it-works-colors.mp4)
-
-Snow Village's face with loose and strict color matching (step 9), and where the budget search put each test trace. [Full-quality video](docs/how-it-works-colors.mp4) (38 s)
-
-1. **Prepare.** Scale the picture to 1,200 px and draw a plain background as one flat shape.
-2. **Find the strokes.** Keep the dark marks that stand out from their surroundings, with a higher bar where marks crowd together.
-3. **Ink.** Trace the strokes with potrace, in up to four inks.
-4. **Clean the colors.** Smooth away texture and paint out the strokes.
-5. **Fill.** Trace the colors with vtracer as stacked flat regions under the ink.
-6. **Fit.** One detail level drives both layers, and a search finds the highest level whose SVG fits the budget.
-7. **Color details.** Spots the trace got the wrong color are drawn again on top, in the room left.
-8. **Smoothing.** Weaker smoothing is tried, and kept only if the trace comes clearly closer in color.
-9. **Color matching.** Colors are matched more strictly as the detail level rises, so a soft fade from skin to hair stays two colors.
-
-Every step in full, with the numbers behind both demos: [docs/how-it-works.md](docs/how-it-works.md).
 
 ## Results
 
