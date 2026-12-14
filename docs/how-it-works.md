@@ -2,6 +2,8 @@
 
 The long version of [How it works](../README.md#how-it-works), with the numbers behind both diagrams.
 
+[Watch both diagrams animated](how-it-works.mp4) (1 min 36 s): the eyelid in *Job* from one pixel to the finished SVG, then the color matching in Snow Village.
+
 ## The steps
 
 ![An eyelid in Mucha's Job with a magnified 11-by-11 pixel neighborhood, layers showing which pixels form a stroke, and separate ink and color paths stacked in the final SVG](mucha-job-pipeline.jpg)
