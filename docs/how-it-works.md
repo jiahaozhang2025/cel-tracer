@@ -1,14 +1,14 @@
 # How celtrace works
 
-The long version of [How it works](../README.md#how-it-works), with the numbers behind both diagrams.
-
-[Watch both diagrams animated](how-it-works.mp4) (1 min 36 s): the eyelid in *Job* from one pixel to the finished SVG, then the color matching in Snow Village.
+The long version of [How it works](../README.md#how-it-works), with the numbers behind both demos.
 
 ## The steps
 
-![An eyelid in Mucha's Job with a magnified 11-by-11 pixel neighborhood, layers showing which pixels form a stroke, and separate ink and color paths stacked in the final SVG](mucha-job-pipeline.jpg)
+[![Animated: an eyelid in Mucha's Job with a magnified 11-by-11 pixel neighborhood, the pixels that form a stroke, and separate ink and color paths stacked in the final SVG](how-it-works-ink.webp)](how-it-works-ink.mp4)
 
-The diagram follows an eyelid in a 262,144-character trace of *Job*. One eyelid pixel has a brightness of 21 and a nearby pixel reaches 138, giving a contrast of 117. That exceeds twice its local cutoff of about 43, so it can start a stroke. A weaker connected pixel with contrast 80 joins the same stroke. Potrace traces that stroke as ink, and the final SVG places it over vtracer's flat colors. vtracer merges the small red lips into a gray-green stripe, so the color details (step 7) draw them again on top.
+[Full-quality video](how-it-works-ink.mp4) (59 s)
+
+The demo follows an eyelid in a 262,144-character trace of *Job*. One eyelid pixel has a brightness of 21 and a nearby pixel reaches 138, giving a contrast of 117. That exceeds twice its local cutoff of about 43, so it can start a stroke. A weaker connected pixel with contrast 80 joins the same stroke. Potrace traces that stroke as ink, and the final SVG places it over vtracer's flat colors. vtracer merges the small red lips into a gray-green stripe, so the color details (step 7) draw them again on top.
 
 1. **Prepare the image.** Resize the long side to 1,200 px by default. Transparent pixels count as background. For an opaque image with a mostly single-color border, identify matching areas that touch the edge and larger patches inside the figure. Fill that background with one flat shape or omit it with `--transparent`. Trim the figure's color mask by one pixel to avoid a pale rim. A busy border leaves the whole frame to trace.
 2. **Select the strokes.** Compare each pixel with the brightest nearby pixel. Raise the threshold where dark marks crowd together and lower it in quieter areas. Grow connected strokes from pixels above twice the threshold and keep strokes with enough total contrast.
@@ -22,9 +22,11 @@ The diagram follows an eyelid in a 262,144-character trace of *Job*. One eyelid 
 
 ## Color matching
 
-![Snow Village's face traced with loose and strict color matching, the pixel path along which the cheek fades into the hair, the cost of each matching level, and the detail level each of the 36 test traces settled on](color-matching.jpg)
+[![Animated: Snow Village's face traced with loose and strict color matching, the pixel path along which the cheek fades into the hair, the cost of each matching level, and the detail level each of the 36 test traces settled on](how-it-works-colors.webp)](how-it-works-colors.mp4)
 
-The figure follows Snow Village's face through step 9, and shows where the budget search put each of the 36 traces of the 18 pictures it was worked out on.
+[Full-quality video](how-it-works-colors.mp4) (38 s)
+
+The demo follows Snow Village's face through step 9, and shows where the budget search put each of the 36 traces of the 18 pictures it was worked out on.
 
 ## How the defaults were chosen
 

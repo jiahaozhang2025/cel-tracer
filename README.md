@@ -8,35 +8,48 @@ Give celtrace a drawing and a size limit, and it hands back an SVG that still lo
 
 Most tracers turn a picture into color regions only. When the file has to stay small, the line art dissolves into blobs, and the line art is what the eye reads first in a drawing. celtrace traces lines and colors separately, the way an artist inks and then paints, and splits one size budget between them. The name comes from animation cels, the clear sheets of hand-drawn animation with outlines inked on the front and flat color painted behind.
 
-Nothing is tuned per picture: there is no face detector and there are no hand-picked regions. A single detail setting drives everything, and a search finds the highest detail whose SVG still fits.
-
 ## Examples
 
 Close-ups, with the traces drawn at twice the working size the way a vector would be shown. Every trace here gets 131,072 characters, the same as vtracer's.
 
-![Close-up of the face and pearl in Vermeer's Girl with a Pearl Earring with the original, vtracer, and celtrace side by side](docs/vermeer-pearl-earring-zoom.jpg)
-
-*Girl with a Pearl Earring* (c. 1665), Johannes Vermeer. A soft painting with no outlines, so the ink layer has little to follow; vtracer keeps slightly more structure here (see [Results](#results)). [Full comparison](docs/vermeer-pearl-earring.jpg) · [Original](examples/vermeer-pearl-earring.jpg) · [celtrace SVG](examples/out/vermeer-pearl-earring.131072.celtrace.svg)
-
-![Close-up of the faces in Utamaro's Three Beauties of the Present Time with the original, vtracer, and celtrace side by side](docs/utamaro-zoom.jpg)
-
-*Three Beauties of the Present Time* (1793), Kitagawa Utamaro. [Full comparison](docs/utamaro.jpg) · [Original](examples/utamaro.jpg) · [celtrace SVG](examples/out/utamaro.131072.celtrace.svg)
-
-![Close-up of the woman's face in Mucha's Job with the original, vtracer, and celtrace side by side](docs/mucha-job-zoom.jpg)
-
-*Job* (1896), Alphonse Mucha. The flat colors and dark lines around the face make it easy to see what the ink layer contributes. [Full comparison](docs/mucha-job.jpg) · [Original](examples/mucha-job.jpg) · [celtrace SVG](examples/out/mucha-job.131072.celtrace.svg)
-
-![Close-up of the face in Tideglass Cathedral with the original, vtracer, and celtrace side by side](docs/tideglass-cathedral-zoom.jpg)
-
-Tideglass Cathedral (2026), made for this project with Krea 2. celtrace keeps both teal eyes with their outlines, the highlight on the nose and the earring; vtracer turns the eyes into dark blobs. [Full comparison](docs/tideglass-cathedral.jpg) · [Original](examples/tideglass-cathedral.png) · [celtrace SVG](examples/out/tideglass-cathedral.131072.celtrace.svg)
-
-![Close-up of the face and hat in Toulouse-Lautrec's Ambassadeurs: Aristide Bruant with the original, vtracer, and celtrace side by side](docs/aristide-bruant-zoom.jpg)
-
-*Ambassadeurs: Aristide Bruant* (1892), Henri de Toulouse-Lautrec. Here vtracer's structure score is a little higher at this budget (see [Results](#results)), while celtrace draws the outlines of the face and hat. [Full comparison](docs/aristide-bruant.jpg) · [Original](examples/aristide-bruant.jpg) · [celtrace SVG](examples/out/aristide-bruant.131072.celtrace.svg)
-
-![Close-up of the face in Snow Village with the original, vtracer, and celtrace side by side](docs/snow-village-zoom.jpg)
-
-Snow Village (2026), made for this project with Krea 2. Its outlines are painted out before the colors are traced, and strict color matching (step 9) keeps the skin pink instead of letting it run into the pale hair. [Full comparison](docs/snow-village.jpg) · [Original](examples/snow-village.jpg) · [celtrace SVG](examples/out/snow-village.131072.celtrace.svg)
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/vermeer-pearl-earring-zoom.jpg"><img src="docs/vermeer-pearl-earring-zoom.jpg" alt="Close-up of the face and pearl in Vermeer's Girl with a Pearl Earring with the original, vtracer, and celtrace side by side"></a>
+<br>
+<em>Girl with a Pearl Earring</em> (c. 1665), Johannes Vermeer. A soft painting with no outlines, so the ink layer has little to follow; vtracer keeps slightly more structure here (see <a href="#results">Results</a>). <a href="docs/vermeer-pearl-earring.jpg">Full comparison</a> · <a href="examples/vermeer-pearl-earring.jpg">Original</a> · <a href="examples/out/vermeer-pearl-earring.131072.celtrace.svg">celtrace SVG</a>
+</td>
+<td width="50%" valign="top">
+<a href="docs/utamaro-zoom.jpg"><img src="docs/utamaro-zoom.jpg" alt="Close-up of the faces in Utamaro's Three Beauties of the Present Time with the original, vtracer, and celtrace side by side"></a>
+<br>
+<em>Three Beauties of the Present Time</em> (1793), Kitagawa Utamaro. <a href="docs/utamaro.jpg">Full comparison</a> · <a href="examples/utamaro.jpg">Original</a> · <a href="examples/out/utamaro.131072.celtrace.svg">celtrace SVG</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/mucha-job-zoom.jpg"><img src="docs/mucha-job-zoom.jpg" alt="Close-up of the woman's face in Mucha's Job with the original, vtracer, and celtrace side by side"></a>
+<br>
+<em>Job</em> (1896), Alphonse Mucha. The flat colors and dark lines around the face make it easy to see what the ink layer contributes. <a href="docs/mucha-job.jpg">Full comparison</a> · <a href="examples/mucha-job.jpg">Original</a> · <a href="examples/out/mucha-job.131072.celtrace.svg">celtrace SVG</a>
+</td>
+<td width="50%" valign="top">
+<a href="docs/tideglass-cathedral-zoom.jpg"><img src="docs/tideglass-cathedral-zoom.jpg" alt="Close-up of the face in Tideglass Cathedral with the original, vtracer, and celtrace side by side"></a>
+<br>
+Tideglass Cathedral (2026), made for this project with Krea 2. celtrace keeps both teal eyes with their outlines, the highlight on the nose and the earring; vtracer turns the eyes into dark blobs. <a href="docs/tideglass-cathedral.jpg">Full comparison</a> · <a href="examples/tideglass-cathedral.png">Original</a> · <a href="examples/out/tideglass-cathedral.131072.celtrace.svg">celtrace SVG</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/aristide-bruant-zoom.jpg"><img src="docs/aristide-bruant-zoom.jpg" alt="Close-up of the face and hat in Toulouse-Lautrec's Ambassadeurs: Aristide Bruant with the original, vtracer, and celtrace side by side"></a>
+<br>
+<em>Ambassadeurs: Aristide Bruant</em> (1892), Henri de Toulouse-Lautrec. Here vtracer's structure score is a little higher at this budget (see <a href="#results">Results</a>), while celtrace draws the outlines of the face and hat. <a href="docs/aristide-bruant.jpg">Full comparison</a> · <a href="examples/aristide-bruant.jpg">Original</a> · <a href="examples/out/aristide-bruant.131072.celtrace.svg">celtrace SVG</a>
+</td>
+<td width="50%" valign="top">
+<a href="docs/snow-village-zoom.jpg"><img src="docs/snow-village-zoom.jpg" alt="Close-up of the face in Snow Village with the original, vtracer, and celtrace side by side"></a>
+<br>
+Snow Village (2026), made for this project with Krea 2. Its outlines are painted out before the colors are traced, and strict color matching (step 9) keeps the skin pink instead of letting it run into the pale hair. <a href="docs/snow-village.jpg">Full comparison</a> · <a href="examples/snow-village.jpg">Original</a> · <a href="examples/out/snow-village.131072.celtrace.svg">celtrace SVG</a>
+</td>
+</tr>
+</table>
 
 Comparisons for the other eleven test pictures, among them *The Scream*, *The Birth of Venus* and Van Gogh's *Self-Portrait with a Straw Hat*, are in [docs/](docs).
 
@@ -80,13 +93,13 @@ To score a trace against its picture: `pip install "celtrace[bench]"`, then run 
 
 ## How it works
 
-![An eyelid in Mucha's Job with a magnified 11-by-11 pixel neighborhood, layers showing which pixels form a stroke, and separate ink and color paths stacked in the final SVG](docs/mucha-job-pipeline.jpg)
+[![Animated: an eyelid in Mucha's Job measured against its 11-by-11 neighborhood, grown into a stroke, then traced as ink over flat colors](docs/how-it-works-ink.webp)](docs/how-it-works-ink.mp4)
 
-An eyelid in *Job* on its way through: which pixels become a stroke, how the stroke is inked, and how the ink sits over the colors.
+An eyelid in *Job* on its way through: which pixels become a stroke, how the stroke is inked, and how the ink sits over the colors. [Full-quality video](docs/how-it-works-ink.mp4) (59 s)
 
-![Snow Village's face traced with loose and strict color matching, the pixel path along which the cheek fades into the hair, the cost of each matching level, and the detail level each test trace settled on](docs/color-matching.jpg)
+[![Animated: Snow Village's face traced with loose and strict color matching, the path along which the cheek fades into the hair, the cost of each matching level, and where each test trace settled](docs/how-it-works-colors.webp)](docs/how-it-works-colors.mp4)
 
-Snow Village's face with loose and strict color matching (step 9), and where the budget search put each test trace.
+Snow Village's face with loose and strict color matching (step 9), and where the budget search put each test trace. [Full-quality video](docs/how-it-works-colors.mp4) (38 s)
 
 1. **Prepare.** Scale the picture to 1,200 px and draw a plain background as one flat shape.
 2. **Find the strokes.** Keep the dark marks that stand out from their surroundings, with a higher bar where marks crowd together.
@@ -98,7 +111,7 @@ Snow Village's face with loose and strict color matching (step 9), and where the
 8. **Smoothing.** Weaker smoothing is tried, and kept only if the trace comes clearly closer in color.
 9. **Color matching.** Colors are matched more strictly as the detail level rises, so a soft fade from skin to hair stays two colors.
 
-Every step in full, with the numbers behind both diagrams: [docs/how-it-works.md](docs/how-it-works.md).
+Every step in full, with the numbers behind both demos: [docs/how-it-works.md](docs/how-it-works.md).
 
 ## Results
 
